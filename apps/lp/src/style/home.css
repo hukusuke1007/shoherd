@@ -290,14 +290,9 @@ h2 {
     cursor: pointer;
     list-style: none;
   }
-  /* 行を囲むと、開いた答えに重なる。 */
+  /* キーボードで選んだときは、枠を出さず、右端の印を白くする。 */
   summary:focus-visible {
     outline: 0;
-
-    h3 {
-      outline: 2px solid currentColor;
-      outline-offset: 4px;
-    }
   }
   details:first-child summary {
     padding-top: 12px;
@@ -330,7 +325,7 @@ h2 {
     margin-top: 5px;
     rotate: 225deg;
   }
-  summary:hover::after {
+  summary:is(:hover, :focus-visible)::after {
     border-color: var(--ink);
   }
   h3 {
