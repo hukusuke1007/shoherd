@@ -270,13 +270,68 @@ h2 {
   padding-top: 80px;
   border-top: 1px solid var(--line);
 
-  .question {
-    padding: 30px 0;
-    border-top: 1px solid var(--line);
+  details {
+    interpolate-size: allow-keywords;
+    border-bottom: 1px solid var(--line);
   }
-  .question:first-child {
-    padding-top: 6px;
-    border-top: 0;
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  /* 行を囲むと、開いた答えに重なる。 */
+  summary:focus-visible {
+    outline: 0;
+
+    h3 {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+  }
+  details:first-child summary {
+    padding-top: 12px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* 開くと上を向く山形 */
+  summary::after {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin: -5px 6px 0 0;
+    border: solid var(--soft);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      transition:
+        block-size 0.25s ease,
+        content-visibility 0.25s allow-discrete;
+    }
+    summary::after {
+      transition: rotate 0.25s ease;
+    }
+  }
+  details[open] summary::after {
+    margin-top: 5px;
+    rotate: 225deg;
+  }
+  summary:hover::after {
+    border-color: var(--ink);
   }
   h3 {
     font-size: 20px;
@@ -285,7 +340,7 @@ h2 {
     text-wrap: pretty;
   }
   p {
-    margin-top: 10px;
+    padding: 0 60px 28px 0;
     color: var(--soft);
     text-wrap: pretty;
   }
@@ -469,6 +524,9 @@ h2 {
 
     h3 {
       font-size: 18px;
+    }
+    p {
+      padding-right: 0;
     }
   }
   .end {

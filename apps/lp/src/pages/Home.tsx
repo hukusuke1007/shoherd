@@ -145,10 +145,12 @@ export function Home({ locale }: { locale: Locale }) {
           <h2>{copy.faq.title}</h2>
           <div>
             {copy.faq.items.map(({ question, answer }) => (
-              <div className="question" key={question}>
-                <h3>{question}</h3>
+              <details key={question}>
+                <summary>
+                  <h3>{question}</h3>
+                </summary>
                 <p>{answer}</p>
-              </div>
+              </details>
             ))}
           </div>
         </section>

@@ -65,7 +65,7 @@ test.each(HOMES)("%s のトップページに、よくある質問と答えが�
   expect(items).toHaveLength(COPY.en.faq.items.length);
   const text = html.replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
   for (const { question, answer } of items) {
-    expect(text).toContain(`<h3>${question}</h3><p>${answer}</p>`);
+    expect(text).toContain(`<h3>${question}</h3></summary><p>${answer}</p>`);
   }
 });
 
