@@ -178,6 +178,8 @@ Em scripts, `shoherd context --session-id <ID> --json` imprime as quantidades de
 
 No app, abra Ajustes > MCP e clique em **Adicionar** ao lado de Claude Code, Codex, Antigravity, Grok Build ou OpenCode. O agente pode usar o ShoHerd a partir da próxima sessão que você iniciar. O T3 Code pode usá-lo por meio dos agentes adicionados.
 
+Para adicioná-lo a um só projeto, mude para **Projeto** no canto superior direito. O Claude Code pede sua aprovação na primeira vez, e o Codex só lê os ajustes de um projeto nas pastas em que você confia. Abra uma linha para ver o comando que o botão executa. Você pode copiá-lo ou executá-lo no terminal.
+
 Se você instalou só o comando, adicione-o você mesmo:
 
 ```sh
