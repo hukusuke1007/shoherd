@@ -8,7 +8,7 @@ This policy covers the ShoHerd app, the shoherd command, and this website.
 
 ### What it reads
 
-To show you what your agents are doing, ShoHerd reads the following on your computer. It uses this only to show it to you in the app.
+To show you what your agents are doing, ShoHerd reads the following on your computer. It uses this only to show it to you in the app and in the output of the shoherd command, and to answer agents you have added it to.
 
 - The records, settings, and instruction files kept by the tools it supports, such as Claude Code, Codex, Antigravity, and Grok Build. The records include your conversations.
 - Running processes, with their CPU and memory use
@@ -29,6 +29,14 @@ These files are in `~/Library/Application Support/app.product.shoherd` on macOS 
 | Checking for a new version at launch and every hour, and downloading it when you choose to update | GitHub | A request for the file. As with any connection, GitHub can see your IP address. You can turn off the automatic check in Settings. |
 | Making an icon or a sound | The tool you choose: Claude Code, Codex, or Antigravity | The description you type, and the current draft when you change an icon. The privacy policy of that tool’s provider applies. |
 | Logging in to or out of a tool from Settings | The tool’s own command connects to its service | What that command sends |
+
+### What it gives to agents (MCP)
+
+If you add ShoHerd to an agent such as Claude Code or Codex as an MCP server, that agent can use ShoHerd to look up your running sessions, conversations, agent memory, traffic records, and storage. This includes conversations from other projects and other tools. If you do not add it, ShoHerd gives nothing to any agent.
+
+What an agent reads may be sent to the company that provides it, and that company’s privacy policy applies. If you turn off “Share conversation contents” in Settings > MCP, agents get only details such as titles, folders, and sizes.
+
+To give an agent a conversation or similar content, ShoHerd writes it to a file on your computer. The file is deleted when the agent disconnects.
 
 ## This website
 
