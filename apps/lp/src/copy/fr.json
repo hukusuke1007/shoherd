@@ -45,10 +45,6 @@
     "light": {
       "title": "Toujours aux aguets, léger en mémoire",
       "body": "ShoHerd utilise environ {closed} Mo de mémoire quand il veille fenêtre fermée, et environ {open} Mo quand la fenêtre est ouverte."
-    },
-    "privacy": {
-      "title": "Vos conversations restent sur votre machine",
-      "body": "Pas de compte, pas de télémétrie."
     }
   },
   "stages": [

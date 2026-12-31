@@ -45,10 +45,6 @@
     "light": {
       "title": "Sempre de olho, leve na memória",
       "body": "O ShoHerd usa cerca de {closed} MB de memória enquanto vigia com a janela fechada, e cerca de {open} MB com a janela aberta."
-    },
-    "privacy": {
-      "title": "Suas conversas ficam no seu computador",
-      "body": "Sem conta, sem telemetria."
     }
   },
   "stages": [

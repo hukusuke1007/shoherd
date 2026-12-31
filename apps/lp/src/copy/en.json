@@ -45,10 +45,6 @@
     "light": {
       "title": "Always watching, light on memory",
       "body": "ShoHerd uses about {closed} MB of memory while it watches with its window closed, and about {open} MB while the window is open."
-    },
-    "privacy": {
-      "title": "Your conversations stay on your machine",
-      "body": "No account, no telemetry."
     }
   },
   "stages": [

@@ -141,10 +141,6 @@ export function Home({ locale }: { locale: Locale }) {
           <Weight weight={copy.weight} />
         </section>
 
-        <section className="wrap private">
-          <Words {...sections.privacy} />
-        </section>
-
         <section className="wrap faq" id="faq">
           <h2>{copy.faq.title}</h2>
           <div>

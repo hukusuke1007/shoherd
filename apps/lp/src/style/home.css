@@ -262,29 +262,13 @@ h2 {
   }
 }
 
-.private {
-  margin-top: 150px;
-  padding: 60px 0;
-  border-block: 1px solid var(--line);
-
-  .words {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 60px;
-  }
-  p {
-    flex: none;
-    max-width: 440px;
-    margin: 0;
-  }
-}
-
 .faq {
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
   gap: 60px;
-  padding-top: 90px;
+  margin-top: 150px;
+  padding-top: 80px;
+  border-top: 1px solid var(--line);
 
   .question {
     padding: 30px 0;
@@ -477,21 +461,11 @@ h2 {
       font-size: 84px;
     }
   }
-  .private {
-    margin-top: 90px;
-    padding: 44px 0;
-
-    .words {
-      display: block;
-    }
-    p {
-      margin-top: 14px;
-    }
-  }
   .faq {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
-    padding-top: 60px;
+    margin-top: 90px;
+    padding-top: 50px;
 
     h3 {
       font-size: 18px;

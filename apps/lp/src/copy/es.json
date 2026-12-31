@@ -45,10 +45,6 @@
     "light": {
       "title": "Siempre atento, con poca memoria",
       "body": "ShoHerd usa unos {closed} MB de memoria mientras vigila con la ventana cerrada, y unos {open} MB con la ventana abierta."
-    },
-    "privacy": {
-      "title": "Tus conversaciones no salen de tu equipo",
-      "body": "Sin cuenta y sin telemetría."
     }
   },
   "stages": [
