@@ -215,7 +215,7 @@ ShoHerd 自己的设置在 macOS 上保存在 `~/Library/Application Support/app
 - OpenCode 不会记录它何时请求许可。如果命令或文件修改在几秒后仍未开始，ShoHerd 会显示为等待许可。网页和 MCP 服务器的许可请求无法识别。
 - OpenCode 在同一个后台进程中运行所有会话，因此 ShoHerd 无法单独结束某个会话。
 - 收发字节数只在 macOS 上测量，而且只在 ShoHerd 运行期间测量。
-- 在 Linux 上，应用已在虚拟机中的 Ubuntu 26.04（GNOME、arm64）上确认。在 Ubuntu 24.04（x64、arm64）上只确认了安装和启动。尚未在带 GPU 的电脑和其他桌面环境上试用。在 Linux 上，菜单栏里的小羊不会动。
+- 在 Linux 上，应用已在虚拟机中的 Ubuntu 26.04（GNOME、arm64）上确认。在 Ubuntu 24.04（x64、arm64）上只确认了安装和启动。尚未在带 GPU 的电脑和其他桌面环境上试用。在 GNOME 以外的桌面环境上，菜单栏里的小羊可能不会动。
 
 ## 参与开发
 
