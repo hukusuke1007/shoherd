@@ -145,6 +145,18 @@ export function Home({ locale }: { locale: Locale }) {
           <Words {...sections.privacy} />
         </section>
 
+        <section className="wrap faq" id="faq">
+          <h2>{copy.faq.title}</h2>
+          <div>
+            {copy.faq.items.map(({ question, answer }) => (
+              <div className="question" key={question}>
+                <h3>{question}</h3>
+                <p>{answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section className="end">
           <Sheep pace={0.5} />
           <h2>

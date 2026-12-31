@@ -1,6 +1,7 @@
 import { globSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
+import { COPY } from "../src/copy";
 import { homeOf, LOCALES } from "../src/locales";
 import { render, sitemap } from "../src/pages";
 
@@ -57,6 +58,15 @@ test.each(HOMES)("%s のトップページの中身を、検索に伝える", (l
     url: `https://shoherd.pages.dev${homeOf(locale)}`,
     inLanguage: locale,
   });
+});
+
+test.each(HOMES)("%s のトップページに、よくある質問と答えがすべて載る", (locale, html) => {
+  const { items } = COPY[locale].faq;
+  expect(items).toHaveLength(COPY.en.faq.items.length);
+  const text = html.replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
+  for (const { question, answer } of items) {
+    expect(text).toContain(`<h3>${question}</h3><p>${answer}</p>`);
+  }
 });
 
 test("検索に出すページだけを sitemap に載せる", () => {

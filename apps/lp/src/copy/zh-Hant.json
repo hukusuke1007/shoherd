@@ -94,5 +94,38 @@
     "unit": "MB",
     "whole": "8 GB Mac 的全部記憶體"
   },
+  "faq": {
+    "title": "常見問題",
+    "items": [
+      {
+        "question": "同時執行多個 Claude Code 或 Codex 時，看得出哪一個在等我回覆嗎？",
+        "answer": "可以。ShoHerd 把電腦上的工作階段排在一個清單裡，並顯示「執行中」「等待輸入」「已完成」等狀態。有工作階段在等待授權或回答，或者完成工作時，你會收到通知。"
+      },
+      {
+        "question": "支援哪些程式設計代理？",
+        "answer": "支援 Claude Code、Codex、Antigravity、Grok Build 和 OpenCode 2。從 T3 Code、cmux、Orca、Herdr 啟動的工作階段也會顯示在同一個清單裡。不支援從 Claude 桌面應用程式啟動的工作階段。"
+      },
+      {
+        "question": "可以在哪些電腦上使用？",
+        "answer": "應用程式支援搭載 Apple 晶片的 Mac，以及 Ubuntu 24.04 或更新版本。在沒有螢幕的 Linux 伺服器或 VPS 上，可以透過 SSH 使用 shoherd 指令。不支援 Windows。"
+      },
+      {
+        "question": "看得到上下文和 token 用在哪裡嗎？",
+        "answer": "可以。ShoHerd 會顯示每個工作階段中工具定義、系統提示詞、指示檔案、摘要和訊息各占多少 token（估算值）。Grok Build 和 OpenCode 2 有一部分無法顯示。"
+      },
+      {
+        "question": "可以讓一個代理告訴我其他代理在做什麼嗎？",
+        "answer": "可以。在設定的「MCP」裡加入 ShoHerd 後，就可以問「哪個工作階段在等我回答？」之類的問題。可以加入 Claude Code、Codex、Antigravity、Grok Build 和 OpenCode。代理無法透過 ShoHerd 刪除檔案或結束程序。"
+      },
+      {
+        "question": "對話內容會被傳送到別處嗎？",
+        "answer": "ShoHerd 不會傳送。它只讀取電腦裡的紀錄，也沒有自己的伺服器。只有在檢查新版本、查詢代理所連線主機的名稱等情況下才會連網。不過，透過 MCP 加入的代理讀取對話後，內容可能會傳送給該代理的供應商。你也可以設定為不提供對話內容。"
+      },
+      {
+        "question": "可以免費使用嗎？",
+        "answer": "可以。所有功能都免費。ShoHerd 是採用 MIT 授權的開源軟體，不需要註冊帳號。"
+      }
+    ]
+  },
   "end": ["看著代理的事，", "交給小羊"]
 }

@@ -280,6 +280,33 @@ h2 {
   }
 }
 
+.faq {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 60px;
+  padding-top: 90px;
+
+  .question {
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
+  }
+  .question:first-child {
+    padding-top: 6px;
+    border-top: 0;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  p {
+    margin-top: 10px;
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+}
+
 .end {
   padding: 180px 20px 150px;
   text-align: center;
@@ -459,6 +486,15 @@ h2 {
     }
     p {
       margin-top: 14px;
+    }
+  }
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding-top: 60px;
+
+    h3 {
+      font-size: 18px;
     }
   }
   .end {

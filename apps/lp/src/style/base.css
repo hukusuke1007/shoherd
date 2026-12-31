@@ -110,10 +110,10 @@ h2 {
   line-height: 1.3;
   word-break: keep-all;
 }
-:is(p, li, td):lang(ja) {
+:is(h3, p, li, td):lang(ja) {
   word-break: auto-phrase;
 }
-p:lang(ko) {
+:is(h3, p):lang(ko) {
   word-break: keep-all;
 }
 .sentence {

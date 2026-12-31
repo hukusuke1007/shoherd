@@ -98,5 +98,38 @@
     "unit": "MB",
     "whole": "Tutta la memoria di un Mac da 8 GB"
   },
+  "faq": {
+    "title": "Domande frequenti",
+    "items": [
+      {
+        "question": "Se uso più sessioni di Claude Code o Codex, posso sapere quale aspetta una mia risposta?",
+        "answer": "Sì. ShoHerd riunisce in un unico elenco le sessioni del tuo computer e mostra se sono in esecuzione, in attesa di input o completate. Ricevi una notifica quando una ha bisogno di un’autorizzazione o di una risposta, e quando finisce."
+      },
+      {
+        "question": "Quali agenti di programmazione supporta?",
+        "answer": "Claude Code, Codex, Antigravity, Grok Build e OpenCode 2. Le sessioni avviate da T3 Code, cmux, Orca o Herdr compaiono nello stesso elenco. Le sessioni avviate dall’app desktop di Claude non sono supportate."
+      },
+      {
+        "question": "Su quali computer funziona?",
+        "answer": "L’app funziona sui Mac con Apple Silicon e su Ubuntu 24.04 o versioni successive. Su un server Linux o un VPS senza schermo puoi usare il comando shoherd tramite SSH. Windows non è supportato."
+      },
+      {
+        "question": "Posso vedere che cosa consuma contesto e token?",
+        "answer": "Sì. Per ogni sessione, ShoHerd mostra una stima dei token occupati da definizioni degli strumenti, prompt di sistema, file di istruzioni, riassunti e messaggi. Per Grok Build e OpenCode 2 alcune parti non sono disponibili."
+      },
+      {
+        "question": "Posso chiedere a un agente che cosa stanno facendo gli altri?",
+        "answer": "Sì. Aggiungi ShoHerd in «MCP», nelle impostazioni, e chiedi per esempio «Quale sessione aspetta una mia risposta?». Puoi aggiungerlo a Claude Code, Codex, Antigravity, Grok Build e OpenCode. Gli agenti non possono usare ShoHerd per eliminare file o terminare processi."
+      },
+      {
+        "question": "Le mie conversazioni vengono inviate da qualche parte?",
+        "answer": "ShoHerd non le invia mai. Legge solo i dati sul tuo computer e non esiste alcun server di ShoHerd. Si collega a internet solo per operazioni come cercare nuove versioni o trovare i nomi dei server a cui si collegano i tuoi agenti. Se però un agente aggiunto tramite MCP legge una conversazione, il contenuto può essere inviato al fornitore di quell’agente. Puoi scegliere di non condividere il contenuto delle conversazioni."
+      },
+      {
+        "question": "È gratuito?",
+        "answer": "Sì. Tutte le funzioni sono gratuite. ShoHerd è open source con licenza MIT e non serve un account."
+      }
+    ]
+  },
   "end": ["Lascia che la pecora", "sorvegli i tuoi agenti"]
 }

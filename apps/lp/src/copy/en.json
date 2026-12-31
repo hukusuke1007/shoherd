@@ -98,5 +98,38 @@
     "unit": "MB",
     "whole": "All the memory in an 8 GB Mac"
   },
+  "faq": {
+    "title": "Questions and answers",
+    "items": [
+      {
+        "question": "When I run several Claude Code or Codex sessions, can I tell which one is waiting for me?",
+        "answer": "Yes. ShoHerd lists the sessions on your computer and shows whether each one is running, waiting for input, or completed. You get a notification when one needs permission or an answer, and when one finishes."
+      },
+      {
+        "question": "Which coding agents does ShoHerd support?",
+        "answer": "Claude Code, Codex, Antigravity, Grok Build, and OpenCode 2. Sessions started from T3 Code, cmux, Orca, or Herdr appear in the same list. Sessions started from the Claude desktop app aren’t supported."
+      },
+      {
+        "question": "Which computers does it run on?",
+        "answer": "The app runs on Apple silicon Macs and on Ubuntu 24.04 or later. On a Linux server or VPS with no screen, you can use the shoherd command over SSH. Windows isn’t supported."
+      },
+      {
+        "question": "Can I see what is using up my agent’s context and tokens?",
+        "answer": "Yes. For each session, ShoHerd shows an estimate of the tokens taken by tool definitions, the system prompt, instruction files, summaries, and messages. Some of these aren’t available for Grok Build and OpenCode 2."
+      },
+      {
+        "question": "Can I ask one agent what the others are doing?",
+        "answer": "Yes. Add ShoHerd under “MCP” in Settings, then ask something like “Which session is waiting for my answer?” You can add it to Claude Code, Codex, Antigravity, Grok Build, and OpenCode. Agents can’t use ShoHerd to delete files or end processes."
+      },
+      {
+        "question": "Are my conversations sent anywhere?",
+        "answer": "ShoHerd never sends them. It reads the records on your computer, and there is no ShoHerd server. It goes online only for things like checking for updates and looking up the names of the hosts your agents connect to. If an agent you’ve added over MCP reads a conversation, though, that content may be sent to the agent’s provider. You can choose not to share conversation contents."
+      },
+      {
+        "question": "Is it free?",
+        "answer": "Yes. Every feature is free. ShoHerd is open source under the MIT license, and you don’t need an account."
+      }
+    ]
+  },
   "end": ["Let the sheep", "watch your agents"]
 }
