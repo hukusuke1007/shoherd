@@ -11,7 +11,7 @@
   <a href="https://github.com/hukusuke1007/shoherd/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hukusuke1007/shoherd/ci.yml?branch=main&label=CI" alt="CI"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="license: MIT"></a>
   <a href="#설치"><img src="https://img.shields.io/badge/macOS-supported-blue" alt="macOS: supported"></a>
-  <a href="#설치"><img src="https://img.shields.io/badge/Linux-preview-blue" alt="Linux: preview"></a>
+  <a href="#설치"><img src="https://img.shields.io/badge/Linux-supported-blue" alt="Linux: supported"></a>
 </p>
 
 <p align="center">
@@ -54,9 +54,9 @@ Claude Code, Codex, Antigravity, Grok, OpenCode를 지원합니다. 평소 사�
 
 <p align="center"><img src="../images/sessions.ko.webp" alt="ShoHerd의 세션 목록. 상태, 경과 시간, 충돌 경고가 표시됨"></p>
 
-메뉴 막대에 상주하는 macOS·Linux용 데스크톱 앱이며, 터미널에서 쓰는 `shoherd` 명령도 있습니다. 모든 것이 내 컴퓨터에서 실행됩니다. 계정도 필요 없고, 사용 정보를 수집하지도 않습니다.
+메뉴 막대에 상주하는 macOS·Linux용 데스크톱 앱입니다. `shoherd` 명령과 MCP 서버를 쓰면 화면이 없는 VPS에서도 터미널이나 에이전트에서 같은 정보를 확인할 수 있습니다. 모든 것이 내 컴퓨터에서 실행됩니다. 계정도 필요 없고, 사용 정보를 수집하지도 않습니다.
 
-**[macOS용 다운로드](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd.dmg)** (Apple 실리콘). Linux와 다른 설치 방법은 [설치](#설치)를 참고하세요.
+**[macOS용 다운로드](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd.dmg)** (Apple 실리콘). Ubuntu용은 [x64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-x64.deb)와 [arm64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-arm64.deb)가 있습니다. 서버와 다른 설치 방법은 [설치](#설치)를 참고하세요.
 
 ## 할 수 있는 일
 
@@ -85,6 +85,14 @@ Claude Code, Codex, Antigravity, Grok, OpenCode를 지원합니다. 평소 사�
 
 에이전트는 `node_modules`, 빌드 결과물, 워크트리, 오래된 대화를 남깁니다. ShoHerd는 이것들을 찾아 크기를 보여 주고, 선택한 것을 휴지통으로 옮깁니다. 휴지통으로 옮길 수 없는 OpenCode 대화만 확인을 거쳐 하나씩 완전히 삭제합니다. 한 세션이 만든 것만 보려면 세션을 펼쳐 저장 공간 탭을 여세요.
 
+### 터미널, 서버, 에이전트에서 확인하기
+
+VPS에서 T3 Code, Claude Code, Codex를 실행할 때도 `shoherd` 명령으로 그곳의 세션, 컨텍스트, 통신, 대화 기록, 메모리, 용량을 똑같이 확인할 수 있습니다. 화면이 필요 없고, SSH로도 쓸 수 있습니다.
+
+에이전트는 MCP로 이 정보를 찾아볼 수 있습니다. 설정의 ‘MCP’에서 에이전트에 등록하면 “내 답을 기다리는 세션이 어떤 거야?”, “어제 이 프로젝트에서 Codex가 뭘 했어?”처럼 물어볼 수 있습니다.
+
+명령과 MCP로는 아무것도 삭제할 수 없고, 프로세스를 종료할 수도 없습니다.
+
 ### 화면을 보지 않아도 알기
 
 에이전트가 작업하는 동안 메뉴 막대의 양이 걷습니다. 세션이 CPU, GPU, 메모리를 많이 쓸수록 더 빨리 걷습니다. 원하는 아이콘이나 완료 효과음을 글로 설명하면 Claude Code, Codex, Antigravity가 만들어 줍니다.
@@ -109,7 +117,15 @@ T3 Code, cmux, Orca, Herdr에서 시작한 세션은 해당 앱의 세션으로 
 
 Apple 실리콘 Mac이 필요합니다. [ShoHerd.dmg](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd.dmg)를 내려받아 열고 ShoHerd를 응용 프로그램 폴더로 드래그하세요. 새 버전이 나오면 ShoHerd가 알려 줍니다.
 
-ShoHerd는 각 도구의 데이터를 자동으로 찾습니다. `CLAUDE_CONFIG_DIR`과 `CODEX_HOME`으로 바꾼 위치도 찾습니다. 다른 위치와 계정은 설정에서 추가할 수 있습니다.
+### Linux
+
+Ubuntu 24.04 이상에서 쓸 수 있습니다. [x64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-x64.deb) 또는 [arm64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-arm64.deb)용 `.deb`를 내려받아 설치하세요. `shoherd` 명령도 함께 들어 있습니다. 새 버전이 나오면 앱이 알려 줍니다.
+
+```sh
+sudo apt install ./ShoHerd-linux-x64.deb
+```
+
+화면이 없는 서버에는 명령만 있으면 됩니다. 아래 한 줄로 어떤 배포판(x64, arm64)에도 설치할 수 있습니다.
 
 ### 명령으로 설치
 
@@ -117,7 +133,11 @@ ShoHerd는 각 도구의 데이터를 자동으로 찾습니다. `CLAUDE_CONFIG_
 curl -fsSL https://raw.githubusercontent.com/hukusuke1007/shoherd/main/install.sh | sh
 ```
 
-macOS에서는 앱과 `shoherd` 명령을, Linux(x64, arm64)에서는 `shoherd` 명령만 설치합니다. 암호를 묻지 않습니다. 다시 실행하면 최신 버전으로 업데이트됩니다. macOS에서 명령만 설치하려면 줄 끝을 `| sh -s -- --cli-only`로 바꾸세요.
+macOS와 Ubuntu 데스크톱에서는 앱과 `shoherd` 명령을 함께 설치합니다. Ubuntu에서는 `apt`를 쓰므로 암호를 묻습니다. 서버, SSH로 접속한 컴퓨터, 다른 Linux 배포판에서는 명령만 설치합니다. 다시 실행하면 최신 버전으로 업데이트됩니다. 명령만 설치하려면 줄 끝을 `| sh -s -- --cli-only`로 바꾸세요.
+
+### 데이터 위치
+
+ShoHerd는 각 도구의 데이터를 자동으로 찾습니다. `CLAUDE_CONFIG_DIR`과 `CODEX_HOME`으로 바꾼 위치와, 실행 중인 T3 Code와 Orca 서버의 데이터도 찾습니다. 멈춘 서버의 데이터를 보려면 `T3CODE_HOME`이나 `ORCA_USER_DATA_PATH`로 위치를 지정하세요. 다른 위치와 계정은 설정에서 추가할 수 있습니다.
 
 ### 소스에서 빌드
 
@@ -128,26 +148,54 @@ git clone https://github.com/hukusuke1007/shoherd.git
 cd shoherd
 pnpm install
 pnpm build --bundles app                               # macOS
-cargo install --locked --path crates/shoherd-cli       # shoherd 명령
+pnpm build --bundles deb                               # Ubuntu
+cargo install --locked --path crates/shoherd-cli       # shoherd 명령만
 ```
 
-만들어진 `target/release/bundle/macos/ShoHerd.app`을 응용 프로그램 폴더로 옮깁니다. Linux용 앱 패키지는 아직 없으므로, 지금은 `pnpm dev`로 앱을 실행하세요.
+macOS에서는 만들어진 `target/release/bundle/macos/ShoHerd.app`을 응용 프로그램 폴더로 옮깁니다. Ubuntu에서는 `target/release/bundle/deb`의 `.deb`를 `apt`로 설치합니다.
 
 ### 명령줄
 
-`shoherd` 명령은 같은 세션을 터미널에 보여 줍니다.
-
 ```sh
-shoherd watch           # 세션을 계속 표시 (--once: 한 번만, --json: JSON)
-shoherd status          # 각 도구의 데이터를 찾은 위치 표시
-shoherd context --session-id <ID> --json  # 한 세션에서 보내는 양 (내용은 제외)
+shoherd sessions      # 세션 목록
+shoherd watch         # 세션을 계속 표시
+shoherd context <ID>  # 에이전트에 전달되는 내용
+shoherd network <ID>  # 통신하는 상대
+shoherd files <ID>    # 세션이 만든 파일과 폴더
+shoherd history       # 대화 기록 (ID를 붙이면 그 대화를 읽음)
+shoherd memory        # 에이전트가 기억하는 내용
+shoherd storage       # 사용 중인 용량
+shoherd open <ID>     # 원래 도구에서 세션 열기
+shoherd exclude <ID>  # 감시에서 제외 (되돌리려면 include)
+shoherd status        # 각 도구의 데이터를 찾은 위치
 ```
 
-`shoherd context`는 대화 내용 없이 토큰 양과 도구 이름을 JSON으로 출력합니다. 출력, 오류, 제한 사항은 [CLI-CONTEXT.md](../../CLI-CONTEXT.md)(영어)에 정리되어 있습니다.
+ID는 다른 것과 구별되는 만큼만 줄여 쓸 수 있습니다. `--json`을 붙이면 JSON으로 출력하고, `--help`를 붙이면 각 명령의 옵션을 보여 줍니다.
+
+스크립트에서는 `shoherd context --session-id <ID> --json`으로 한 세션의 토큰 양과 도구 이름을 대화 내용 없이 출력할 수 있습니다. 출력, 오류, 제한 사항은 [CLI-CONTEXT.md](../../CLI-CONTEXT.md)(영어)에 정리되어 있습니다.
+
+### MCP
+
+앱에서 설정의 ‘MCP’를 열고 Claude Code, Codex, Antigravity, Grok Build, OpenCode 옆의 **등록**을 누르세요. 다음에 시작하는 세션부터 그 에이전트가 ShoHerd를 쓸 수 있습니다. T3 Code에서는 등록한 에이전트를 통해 쓸 수 있습니다.
+
+명령만 설치했다면 직접 등록하세요.
+
+```sh
+claude mcp add --scope user shoherd -- ~/.local/bin/shoherd mcp
+codex mcp add shoherd -- ~/.local/bin/shoherd mcp
+```
+
+내 컴퓨터의 에이전트가 서버를 살펴보게 하려면 SSH로 ShoHerd를 실행하게 하세요. 포트는 열리지 않습니다.
+
+```sh
+claude mcp add --scope user shoherd-vps -- ssh my-vps .local/bin/shoherd mcp
+```
+
+에이전트는 다른 프로젝트나 다른 도구의 대화도 읽을 수 있으며, 읽은 내용은 그 에이전트의 제공사로 전송될 수 있습니다. 제목이나 크기 같은 정보만 전달하려면 설정의 ‘MCP’에서 **대화 내용도 전달**을 끄세요.
 
 ## 개인정보 보호
 
-ShoHerd는 각 도구의 데이터를 읽기만 합니다. 데이터를 바꾸는 것은 사용자가 요청할 때뿐입니다. 휴지통으로 옮길 때와, 도구 자체의 CLI로 OpenCode 대화를 삭제하거나 로그인, 로그아웃할 때가 여기에 해당합니다. API 키와 토큰은 화면에서 가려집니다.
+ShoHerd는 각 도구의 데이터를 읽기만 합니다. 데이터를 바꾸는 것은 사용자가 요청할 때뿐입니다. 휴지통으로 옮길 때와, 도구 자체의 CLI로 OpenCode 대화를 삭제하거나 로그인, 로그아웃하거나 ShoHerd를 MCP 서버로 등록할 때가 여기에 해당합니다. API 키와 토큰은 화면에서 가려집니다.
 
 ShoHerd의 서버는 존재하지 않으므로 대화와 설정이 전송될 일이 없습니다. ShoHerd가 외부와 통신하는 경우는 다음뿐입니다.
 
@@ -157,6 +205,7 @@ ShoHerd의 서버는 존재하지 않으므로 대화와 설정이 전송될 일
 | 시작할 때와 1시간마다 새 버전을 확인할 때와, 업데이트를 선택해 내려받을 때 | GitHub | 파일 요청만 보내며 현재 버전도 보내지 않음. 자동 확인은 설정에서 끌 수 있음 |
 | 아이콘이나 효과음을 만들 때 | 선택한 도구(Claude Code, Codex, Antigravity) | 입력한 설명과, 아이콘을 다듬을 때는 현재 시안 |
 | 설정에서 로그인하거나 로그아웃할 때 | 도구 자체의 CLI가 해당 서비스에 접속 | 그 CLI가 보내는 내용 |
+| 설정의 ‘MCP’에서 등록한 에이전트가 정보를 찾아볼 때 | 그 에이전트. 제공사로 전송할 수 있음 | 찾아본 세션, 대화, 메모리, 통신 기록, 용량. 내용을 전달하지 않도록 설정에서 고를 수 있음 |
 
 ShoHerd의 설정은 macOS에서는 `~/Library/Application Support/app.product.shoherd`, Linux에서는 `~/.config/shoherd`에 저장됩니다.
 
@@ -166,7 +215,7 @@ ShoHerd의 설정은 macOS에서는 `~/Library/Application Support/app.product.s
 - OpenCode는 권한을 요청한 사실을 기록하지 않습니다. 명령이나 파일 변경이 몇 초가 지나도 시작되지 않으면 권한 대기로 표시합니다. 웹 페이지와 MCP 서버의 권한 대기는 알 수 없습니다.
 - OpenCode는 모든 세션을 하나의 백그라운드 프로세스에서 실행하므로, 세션을 하나씩 종료할 수 없습니다.
 - 송수신량은 macOS에서만, 그리고 ShoHerd가 실행 중일 때만 측정됩니다.
-- Linux 앱은 가상 머신의 Ubuntu 26.04(GNOME, arm64)에서 확인했습니다. x64, GPU가 있는 PC, 다른 데스크톱에서는 시험하지 않았습니다.
+- Linux 앱은 가상 머신의 Ubuntu 26.04(GNOME, arm64)에서 확인했습니다. Ubuntu 24.04(x64, arm64)에서는 설치와 실행만 확인했습니다. GPU가 있는 PC와 다른 데스크톱에서는 시험하지 않았습니다. Linux에서는 메뉴 막대의 양이 움직이지 않습니다.
 
 ## 기여하기
 

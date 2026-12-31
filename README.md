@@ -11,7 +11,7 @@
   <a href="https://github.com/hukusuke1007/shoherd/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hukusuke1007/shoherd/ci.yml?branch=main&label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="license: MIT"></a>
   <a href="#install"><img src="https://img.shields.io/badge/macOS-supported-blue" alt="macOS: supported"></a>
-  <a href="#install"><img src="https://img.shields.io/badge/Linux-preview-blue" alt="Linux: preview"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Linux-supported-blue" alt="Linux: supported"></a>
 </p>
 
 <p align="center">
@@ -54,9 +54,9 @@ It works with Claude Code, Codex, Antigravity, Grok, and OpenCode. You don't hav
 
 <p align="center"><img src="docs/images/sessions.en.webp" alt="ShoHerd listing coding agent sessions with their status, elapsed time, and a conflict warning"></p>
 
-It is a desktop app for macOS and Linux that stays in the menu bar, plus a `shoherd` command. Everything runs on your machine. There is no account and no telemetry.
+It is a desktop app for macOS and Linux that stays in the menu bar. The `shoherd` command and its MCP server give you and your agents the same information, even on a server with no screen. Everything runs on your machine. There is no account and no telemetry.
 
-**[Download for macOS](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd.dmg)** (Apple silicon). For Linux and other ways to install, see [Install](#install).
+**[Download for macOS](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd.dmg)** (Apple silicon) or for Ubuntu ([x64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-x64.deb), [arm64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-arm64.deb)). For servers and other ways to install, see [Install](#install).
 
 ## What you can do
 
@@ -85,6 +85,14 @@ The Network tab lists requests to models, MCP servers, websites, and hosts reach
 
 Agents leave behind `node_modules`, build output, worktrees, and old conversations. ShoHerd finds them, shows their size, and moves the ones you choose to the Trash. Only OpenCode conversations, which cannot go to the Trash, are deleted permanently, one at a time and after you confirm. To see only what one session created, expand it and open its Storage tab.
 
+### Ask from a terminal, a server, or an agent
+
+When T3 Code, Claude Code, or Codex runs on a VPS, the `shoherd` command shows the same sessions, context, network traffic, conversations, memory, and storage there. It needs no screen and works over SSH.
+
+Agents can look these up through MCP. Add ShoHerd to an agent in Settings > MCP, and you can ask it things like “Which sessions are waiting for my answer?” or “What did Codex do in this project yesterday?”
+
+Neither the command nor MCP can delete anything or end a process.
+
 ### Know without looking
 
 While an agent is working, the sheep in the menu bar walks. The more CPU, GPU, and memory the sessions use, the faster it goes. You can describe an icon or a completion sound in words and have Claude Code, Codex, or Antigravity make it for you.
@@ -109,7 +117,15 @@ Sessions started from T3 Code, cmux, Orca, or Herdr are listed under that app, a
 
 You need a Mac with Apple silicon. Download [ShoHerd.dmg](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd.dmg), open it, and drag ShoHerd to your Applications folder. ShoHerd tells you when a new version is available.
 
-ShoHerd finds your tools' data on its own, including locations set with `CLAUDE_CONFIG_DIR` and `CODEX_HOME`. You can add other locations and accounts in Settings.
+### Linux
+
+On Ubuntu 24.04 or later, download the `.deb` for [x64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-x64.deb) or [arm64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-arm64.deb) and install it. It includes the `shoherd` command. ShoHerd tells you when a new version is available.
+
+```sh
+sudo apt install ./ShoHerd-linux-x64.deb
+```
+
+A server with no screen needs only the command. The line below installs it on any distribution (x64 and arm64).
 
 ### Install with a command
 
@@ -117,7 +133,11 @@ ShoHerd finds your tools' data on its own, including locations set with `CLAUDE_
 curl -fsSL https://raw.githubusercontent.com/hukusuke1007/shoherd/main/install.sh | sh
 ```
 
-On macOS, this installs the app and the `shoherd` command. On Linux (x64 and arm64), it installs only the `shoherd` command. It never asks for your password. Run it again to update. If you only want the command on macOS, end the line with `| sh -s -- --cli-only`.
+On macOS and on an Ubuntu desktop, this installs the app together with the `shoherd` command. On Ubuntu it uses `apt`, so it asks for your password. On servers, over SSH, and on other Linux distributions, it installs only the command. Run it again to update. If you only want the command, end the line with `| sh -s -- --cli-only`.
+
+### Where your data is found
+
+ShoHerd finds your tools' data on its own, including locations set with `CLAUDE_CONFIG_DIR` and `CODEX_HOME`, and the data of T3 Code and Orca servers that are running. To look at one that is not running, set `T3CODE_HOME` or `ORCA_USER_DATA_PATH`. You can add other locations and accounts in Settings.
 
 ### Build from source
 
@@ -128,26 +148,54 @@ git clone https://github.com/hukusuke1007/shoherd.git
 cd shoherd
 pnpm install
 pnpm build --bundles app                               # macOS
-cargo install --locked --path crates/shoherd-cli       # The shoherd command
+pnpm build --bundles deb                               # Ubuntu
+cargo install --locked --path crates/shoherd-cli       # Only the shoherd command
 ```
 
-Then move `target/release/bundle/macos/ShoHerd.app` to your Applications folder. There is no Linux package of the app yet, so start it with `pnpm dev` for now.
+On macOS, move `target/release/bundle/macos/ShoHerd.app` to your Applications folder. On Ubuntu, install the `.deb` in `target/release/bundle/deb` with `apt`.
 
 ### Command line
 
-The `shoherd` command shows the same sessions in a terminal.
-
 ```sh
-shoherd watch           # Keep showing sessions (--once to print once, --json for JSON)
-shoherd status          # Show where each tool's data was found
-shoherd context --session-id <ID> --json  # Amounts sent in one session, without contents
+shoherd sessions      # List your sessions
+shoherd watch         # Keep showing them
+shoherd context <ID>  # What is being sent to the agent
+shoherd network <ID>  # Who it is talking to
+shoherd files <ID>    # What it created
+shoherd history       # Stored conversations (add an ID to read one)
+shoherd memory        # What agents remember
+shoherd storage       # How much space they use
+shoherd open <ID>     # Open the session in the tool it runs in
+shoherd exclude <ID>  # Stop watching it (undo with include)
+shoherd status        # Where each tool's data was found
 ```
 
-`shoherd context` prints JSON with token amounts and tool names, without conversation contents. See [CLI-CONTEXT.md](CLI-CONTEXT.md) for the output, errors, and limits.
+IDs can be shortened as long as they stay unique. Add `--json` for JSON, and `--help` to see the options of each command.
+
+For scripts, `shoherd context --session-id <ID> --json` prints the token amounts and tool names of one session, without conversation contents. See [CLI-CONTEXT.md](CLI-CONTEXT.md) for the output, errors, and limits.
+
+### MCP
+
+In the app, open Settings > MCP and click **Add** next to Claude Code, Codex, Antigravity, Grok Build, or OpenCode. The agent can use ShoHerd from the next session you start. T3 Code can use it through the agents you've added.
+
+If you installed only the command, add it yourself:
+
+```sh
+claude mcp add --scope user shoherd -- ~/.local/bin/shoherd mcp
+codex mcp add shoherd -- ~/.local/bin/shoherd mcp
+```
+
+To let an agent on your computer look at a server, have it start ShoHerd over SSH. This opens no port.
+
+```sh
+claude mcp add --scope user shoherd-vps -- ssh my-vps .local/bin/shoherd mcp
+```
+
+Agents can read conversations from your other projects and tools, and what they read may be sent to the company that provides them. To give them only details such as titles and sizes, turn off **Share conversation contents** in Settings > MCP.
 
 ## Privacy
 
-ShoHerd only reads your tools' data. It changes that data only when you ask it to, by moving something to the Trash, or by deleting an OpenCode conversation, logging in, or logging out through the tool's own CLI. API keys and tokens are masked on screen.
+ShoHerd only reads your tools' data. It changes that data only when you ask it to, by moving something to the Trash, or by using the tool's own CLI to delete an OpenCode conversation, log in, log out, or add ShoHerd as an MCP server. API keys and tokens are masked on screen.
 
 Your conversations and settings are not sent to any ShoHerd server, because there isn't one. ShoHerd connects to the outside only in these cases:
 
@@ -157,6 +205,7 @@ Your conversations and settings are not sent to any ShoHerd server, because ther
 | Checking for a new version at launch and every hour, and downloading it when you choose to update | GitHub | Only the request for the file, not even your current version. You can turn the automatic check off in Settings |
 | Creating an icon or a sound | The tool you choose: Claude Code, Codex, or Antigravity | The description you type, and the current draft when you refine an icon |
 | Logging in or out from Settings | The tool's own CLI connects to its service | Whatever that CLI sends |
+| An agent you added in Settings > MCP looks something up | That agent, which may send it to the company that provides it | The sessions, conversations, memory, traffic records, and sizes it asked for. You can leave out the contents in Settings |
 
 ShoHerd keeps its own settings in `~/Library/Application Support/app.product.shoherd` on macOS and `~/.config/shoherd` on Linux.
 
@@ -166,7 +215,7 @@ ShoHerd keeps its own settings in `~/Library/Application Support/app.product.sho
 - OpenCode does not record when it asks for your permission. ShoHerd shows a session as waiting when a command or file change has not started after a few seconds. It cannot tell when a web page or an MCP server needs permission.
 - OpenCode runs all its sessions in one background process, so ShoHerd cannot end them one at a time.
 - Bytes sent and received are measured on macOS only, and only while ShoHerd is running.
-- On Linux, the app has been tried on Ubuntu 26.04 (GNOME, arm64) in a virtual machine. x64, computers with a GPU, and other desktops have not been tried.
+- On Linux, the app has been tried on Ubuntu 26.04 (GNOME, arm64) in a virtual machine. On Ubuntu 24.04 (x64 and arm64), only installing and starting it have been checked. Computers with a GPU and other desktops have not been tried. The sheep in the menu bar does not move on Linux.
 
 ## Contributing
 

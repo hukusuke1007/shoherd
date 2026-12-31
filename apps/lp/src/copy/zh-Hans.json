@@ -1,6 +1,6 @@
 {
   "title": "ShoHerd：查看 Claude Code、Codex 等编程代理的状态",
-  "description": "免费开源的 macOS 应用，在一个窗口里查看 Claude Code、Codex、Antigravity、Grok Build 等编程代理正在做什么。有代理停下来时，会通知你。",
+  "description": "免费开源的 macOS 和 Linux 应用，在一个窗口里查看 Claude Code、Codex、Antigravity、Grok Build 等编程代理正在做什么。有代理停下来时，会通知你。",
   "h1": ["你的代理，", "现在在做什么？"],
   "lead": "在一个窗口里查看电脑上的 Claude Code、Codex 等编程代理正在做什么。有代理停下来时，会通知你。",
   "nav": {
@@ -12,7 +12,7 @@
   "downloadForMac": "下载 macOS 版",
   "viewOnGitHub": "在 GitHub 上查看",
   "note": "免费开源，适用于搭载 Apple 芯片的 Mac。",
-  "linux": "Linux 可使用命令行版本。",
+  "linux": "也有 Ubuntu 版。",
   "sections": {
     "running": {
       "title": "正在运行的代理，|一目了然",

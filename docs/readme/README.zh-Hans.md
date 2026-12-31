@@ -11,7 +11,7 @@
   <a href="https://github.com/hukusuke1007/shoherd/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hukusuke1007/shoherd/ci.yml?branch=main&label=CI" alt="CI"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="license: MIT"></a>
   <a href="#安装"><img src="https://img.shields.io/badge/macOS-supported-blue" alt="macOS: supported"></a>
-  <a href="#安装"><img src="https://img.shields.io/badge/Linux-preview-blue" alt="Linux: preview"></a>
+  <a href="#安装"><img src="https://img.shields.io/badge/Linux-supported-blue" alt="Linux: supported"></a>
 </p>
 
 <p align="center">
@@ -54,9 +54,9 @@ ShoHerd 让你交给代理、却看不见的工作重新清晰可见。
 
 <p align="center"><img src="../images/sessions.zh-Hans.webp" alt="ShoHerd 的会话列表，显示状态、已用时间和冲突警告"></p>
 
-它是一款常驻菜单栏的 macOS 和 Linux 桌面应用，另外还提供 `shoherd` 命令。一切都在你的电脑上运行，无需账号，也不收集使用数据。
+它是一款常驻菜单栏的 macOS 和 Linux 桌面应用。借助 `shoherd` 命令和 MCP 服务器，即使在没有屏幕的 VPS 上，你和代理也能查到同样的信息。一切都在你的电脑上运行，无需账号，也不收集使用数据。
 
-**[下载 macOS 版](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd.dmg)**（Apple 芯片）。Linux 及其他安装方式请参阅[安装](#安装)。
+**[下载 macOS 版](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd.dmg)**（Apple 芯片），或下载 Ubuntu 版（[x64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-x64.deb)、[arm64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-arm64.deb)）。服务器及其他安装方式请参阅[安装](#安装)。
 
 ## 功能
 
@@ -85,6 +85,14 @@ ShoHerd 让你交给代理、却看不见的工作重新清晰可见。
 
 代理会留下 `node_modules`、构建产物、工作树和旧对话。ShoHerd 会找到它们、显示大小，并把你选中的移到废纸篓。只有无法移到废纸篓的 OpenCode 对话会在你确认后逐个永久删除。要只看某个会话创建的内容，展开它并打开“存储”标签页。
 
+### 在终端、服务器和代理中查询
+
+在 VPS 上运行 T3 Code、Claude Code 或 Codex 时，也可以用 `shoherd` 命令查看那里的会话、上下文、网络通信、对话记录、记忆和占用空间。它不需要屏幕，也可以通过 SSH 使用。
+
+代理可以通过 MCP 查询这些信息。在“设置”的“MCP”中把 ShoHerd 添加到代理后，就可以这样问它：“哪些会话在等我回答？”“Codex 昨天在这个项目里做了什么？”
+
+命令和 MCP 都不能删除任何内容，也不能结束进程。
+
 ### 不看屏幕也能知道
 
 代理工作时，菜单栏里的小羊会走动。会话占用的 CPU、GPU 和内存越多，它走得越快。你可以用文字描述想要的图标或完成提示音，让 Claude Code、Codex 或 Antigravity 为你制作。
@@ -109,7 +117,15 @@ ShoHerd 让你交给代理、却看不见的工作重新清晰可见。
 
 需要搭载 Apple 芯片的 Mac。下载并打开 [ShoHerd.dmg](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd.dmg)，然后把 ShoHerd 拖到“应用程序”文件夹。有新版本时，ShoHerd 会提醒你。
 
-ShoHerd 会自动找到各工具的数据，包括通过 `CLAUDE_CONFIG_DIR` 和 `CODEX_HOME` 指定的位置。你可以在设置中添加其他位置和账号。
+### Linux
+
+适用于 Ubuntu 24.04 及以上版本。下载 [x64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-x64.deb) 或 [arm64](https://github.com/hukusuke1007/shoherd/releases/latest/download/ShoHerd-linux-arm64.deb) 的 `.deb` 并安装，其中已包含 `shoherd` 命令。有新版本时，应用会通知你。
+
+```sh
+sudo apt install ./ShoHerd-linux-x64.deb
+```
+
+没有屏幕的服务器只需要命令。用下面这一行，可以在任何发行版（x64 和 arm64）上安装。
 
 ### 用命令安装
 
@@ -117,7 +133,11 @@ ShoHerd 会自动找到各工具的数据，包括通过 `CLAUDE_CONFIG_DIR` 和
 curl -fsSL https://raw.githubusercontent.com/hukusuke1007/shoherd/main/install.sh | sh
 ```
 
-在 macOS 上会安装应用和 `shoherd` 命令，在 Linux（x64 和 arm64）上只安装 `shoherd` 命令。安装过程不会要求输入密码。再次运行即可更新。如果在 macOS 上只需要命令，请把行尾改为 `| sh -s -- --cli-only`。
+在 macOS 和 Ubuntu 桌面上，会同时安装应用和 `shoherd` 命令。在 Ubuntu 上使用 `apt`，因此会要求输入密码。在服务器、通过 SSH 连接的电脑和其他 Linux 发行版上，只安装命令。再次运行即可更新。如果只需要命令，请把行尾改为 `| sh -s -- --cli-only`。
+
+### 数据的位置
+
+ShoHerd 会自动找到各工具的数据，包括通过 `CLAUDE_CONFIG_DIR` 和 `CODEX_HOME` 指定的位置，以及正在运行的 T3 Code 和 Orca 服务器的数据。要查看已停止的服务器的数据，请用 `T3CODE_HOME` 或 `ORCA_USER_DATA_PATH` 指定位置。你可以在设置中添加其他位置和账号。
 
 ### 从源代码构建
 
@@ -128,26 +148,54 @@ git clone https://github.com/hukusuke1007/shoherd.git
 cd shoherd
 pnpm install
 pnpm build --bundles app                               # macOS
-cargo install --locked --path crates/shoherd-cli       # shoherd 命令
+pnpm build --bundles deb                               # Ubuntu
+cargo install --locked --path crates/shoherd-cli       # 仅 shoherd 命令
 ```
 
-然后把 `target/release/bundle/macos/ShoHerd.app` 移到“应用程序”文件夹。Linux 版应用尚未提供安装包，目前请用 `pnpm dev` 启动。
+在 macOS 上，把 `target/release/bundle/macos/ShoHerd.app` 移到“应用程序”文件夹。在 Ubuntu 上，用 `apt` 安装 `target/release/bundle/deb` 中的 `.deb`。
 
 ### 命令行
 
-`shoherd` 命令会在终端中显示同样的会话。
-
 ```sh
-shoherd watch           # 持续显示会话（--once 只显示一次，--json 输出 JSON）
-shoherd status          # 显示各工具数据所在的位置
-shoherd context --session-id <ID> --json  # 单个会话发送的用量（不含内容）
+shoherd sessions      # 列出会话
+shoherd watch         # 持续显示会话
+shoherd context <ID>  # 发送给代理的内容
+shoherd network <ID>  # 正在与谁通信
+shoherd files <ID>    # 会话创建的文件和文件夹
+shoherd history       # 对话记录（加上 ID 可阅读该对话）
+shoherd memory        # 代理记住的内容
+shoherd storage       # 占用的空间
+shoherd open <ID>     # 在原工具中打开会话
+shoherd exclude <ID>  # 停止监视（用 include 恢复）
+shoherd status        # 各工具数据所在的位置
 ```
 
-`shoherd context` 以 JSON 输出 token 用量和工具名称，不包含对话内容。输出格式、错误和限制见 [CLI-CONTEXT.md](../../CLI-CONTEXT.md)（英文）。
+ID 可以缩短，只要不与其他 ID 混淆即可。加上 `--json` 会输出 JSON，加上 `--help` 可以查看各命令的选项。
+
+在脚本中，可以用 `shoherd context --session-id <ID> --json` 输出单个会话的 token 用量和工具名称，不包含对话内容。输出格式、错误和限制见 [CLI-CONTEXT.md](../../CLI-CONTEXT.md)（英文）。
+
+### MCP
+
+在应用中打开“设置”的“MCP”，点击 Claude Code、Codex、Antigravity、Grok Build 或 OpenCode 旁边的“添加”。从下一个会话开始，该代理就能使用 ShoHerd。在 T3 Code 中，可以通过已添加的代理使用。
+
+如果只安装了命令，请自行添加：
+
+```sh
+claude mcp add --scope user shoherd -- ~/.local/bin/shoherd mcp
+codex mcp add shoherd -- ~/.local/bin/shoherd mcp
+```
+
+要让本机的代理查看服务器，请让它通过 SSH 启动 ShoHerd。这不会打开任何端口。
+
+```sh
+claude mcp add --scope user shoherd-vps -- ssh my-vps .local/bin/shoherd mcp
+```
+
+代理也能读取其他项目和其他工具中的对话，读取的内容可能会发送给该代理的提供商。如果只想提供标题和大小等信息，请在“设置”的“MCP”中关闭“同时提供对话内容”。
 
 ## 隐私
 
-ShoHerd 只读取各工具的数据。只有在你要求时才会改动它们：把内容移到废纸篓，或通过工具自身的 CLI 删除 OpenCode 对话、登录、退出登录。API 密钥和 token 在屏幕上会被遮盖。
+ShoHerd 只读取各工具的数据。只有在你要求时才会改动它们：把内容移到废纸篓，或通过工具自身的 CLI 删除 OpenCode 对话、登录、退出登录、添加 ShoHerd 作为 MCP 服务器。API 密钥和 token 在屏幕上会被遮盖。
 
 ShoHerd 没有服务器，所以你的对话和设置不会被发送出去。ShoHerd 只在以下情况下连接外部：
 
@@ -157,6 +205,7 @@ ShoHerd 没有服务器，所以你的对话和设置不会被发送出去。Sho
 | 启动时和每小时检查新版本，以及你选择更新后下载时 | GitHub | 只有对文件的请求，连当前版本也不会发送。可以在设置中关闭自动检查 |
 | 制作图标或提示音时 | 你选择的工具：Claude Code、Codex 或 Antigravity | 你输入的描述；修改图标时还包括当前草稿 |
 | 在设置中登录或退出登录时 | 由工具自身的 CLI 连接其服务 | 该 CLI 发送的内容 |
+| 在设置的“MCP”中添加的代理进行查询时 | 该代理，它可能会把内容发送给提供商 | 它查询的会话、对话、记忆、通信记录和占用空间。可以在设置中选择不提供内容 |
 
 ShoHerd 自己的设置在 macOS 上保存在 `~/Library/Application Support/app.product.shoherd`，在 Linux 上保存在 `~/.config/shoherd`。
 
@@ -166,7 +215,7 @@ ShoHerd 自己的设置在 macOS 上保存在 `~/Library/Application Support/app
 - OpenCode 不会记录它何时请求许可。如果命令或文件修改在几秒后仍未开始，ShoHerd 会显示为等待许可。网页和 MCP 服务器的许可请求无法识别。
 - OpenCode 在同一个后台进程中运行所有会话，因此 ShoHerd 无法单独结束某个会话。
 - 收发字节数只在 macOS 上测量，而且只在 ShoHerd 运行期间测量。
-- 在 Linux 上，应用已在虚拟机中的 Ubuntu 26.04（GNOME、arm64）上确认。尚未在 x64、带 GPU 的电脑和其他桌面环境上试用。
+- 在 Linux 上，应用已在虚拟机中的 Ubuntu 26.04（GNOME、arm64）上确认。在 Ubuntu 24.04（x64、arm64）上只确认了安装和启动。尚未在带 GPU 的电脑和其他桌面环境上试用。在 Linux 上，菜单栏里的小羊不会动。
 
 ## 参与开发
 

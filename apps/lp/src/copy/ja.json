@@ -1,6 +1,6 @@
 {
   "title": "ShoHerd：Claude Code や Codex の状況がわかるアプリ",
-  "description": "Claude Code、Codex、Antigravity、Grok Build などのコーディングエージェントが今何をしているかを、1つの画面で確認できる macOS アプリです。止まったときは通知で知らせます。無料のオープンソースです。",
+  "description": "Claude Code、Codex、Antigravity、Grok Build などのコーディングエージェントが今何をしているかを、1つの画面で確認できる macOS と Linux のアプリです。止まったときは通知で知らせます。無料のオープンソースです。",
   "h1": ["そのエージェント", "何してるの？"],
   "lead": "PC で動いている Claude Code や Codex の状況を、1つの画面で確認できます。止まったときは、通知で知らせます。",
   "nav": {
@@ -12,7 +12,7 @@
   "downloadForMac": "macOS 版をダウンロード",
   "viewOnGitHub": "GitHub で見る",
   "note": "無料のオープンソース。Apple シリコンの Mac に対応。",
-  "linux": "Linux はコマンド版があります。",
+  "linux": "Ubuntu 版もあります。",
   "sections": {
     "running": {
       "title": "進行中の|エージェントが、|ひと目でわかる",

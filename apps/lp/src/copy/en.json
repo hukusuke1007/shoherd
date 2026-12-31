@@ -1,6 +1,6 @@
 {
   "title": "ShoHerd: monitor Claude Code, Codex, and other AI agents",
-  "description": "A free, open-source macOS app that shows what Claude Code, Codex, Antigravity, Grok Build, and other coding agents are doing. Get notified when one stops.",
+  "description": "A free, open-source app for macOS and Linux that shows what Claude Code, Codex, Antigravity, Grok Build, and other coding agents are doing. Get notified when one stops.",
   "h1": ["Your agents are busy.", "Do you know what they’re doing?"],
   "lead": "See what Claude Code, Codex, and your other coding agents are doing, all in one window. Get notified when one stops.",
   "nav": {
@@ -12,7 +12,7 @@
   "downloadForMac": "Download for macOS",
   "viewOnGitHub": "View on GitHub",
   "note": "Free and open source. For Apple silicon Macs.",
-  "linux": "Linux has the command-line version.",
+  "linux": "There is a version for Ubuntu, too.",
   "sections": {
     "running": {
       "title": "See which agents are running",
