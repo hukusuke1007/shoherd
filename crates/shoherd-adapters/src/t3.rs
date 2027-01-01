@@ -1,6 +1,7 @@
 //! T3 Code のスレッド名、委譲、作業ツリー。
 
 use std::collections::HashMap;
+use std::ffi::OsStr;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -18,7 +19,19 @@ const DATABASE: &str = "userdata/statev2.sqlite";
 
 /// `t3` コマンドで動くサーバーと、そこから各ツールを動かすプロセスか。
 pub fn is_t3(process: &ProcessInfo) -> bool {
-    process.name == "t3"
+    process.name == "t3" || is_renamed_server(process)
+}
+
+/// Linux では、Node.js がメインスレッドに付けた名前が、プロセスの名前になることがある。
+///
+/// そのサーバーは、実行ファイルの名前と `serve` で見分ける。ほかの Node.js のプロセスは、実行ファイルが `t3` ではない。
+fn is_renamed_server(process: &ProcessInfo) -> bool {
+    let Some((program, args)) = process.args.split_first() else {
+        return false;
+    };
+    matches!(process.name.as_str(), "MainThread" | "node-MainThread")
+        && Path::new(program).file_name() == Some(OsStr::new("t3"))
+        && args.iter().any(|arg| arg == "serve")
 }
 
 /// サーバーが開いている DB。
@@ -291,6 +304,38 @@ fn read_asking(db: &Connection) -> rusqlite::Result<HashMap<String, Millis>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_server_is_known_even_when_node_renames_the_process() {
+        let process = |name: &str, args: &[&str]| ProcessInfo {
+            name: name.into(),
+            args: args.iter().map(ToString::to_string).collect(),
+            ..ProcessInfo::default()
+        };
+        let t3 = "/home/me/.t3/runtime/versions/1/t3";
+        for (name, args) in [
+            ("t3", &[t3, "serve"][..]),
+            ("t3", &[t3, "__process-launcher"]),
+            ("node-MainThread", &[t3, "serve"]),
+            ("MainThread", &[t3, "serve"]),
+            ("node-MainThread", &["t3", "--base-dir", "/srv/t3", "serve"]),
+        ] {
+            assert!(is_t3(&process(name, args)), "{name} {args:?}");
+        }
+        for (name, args) in [
+            ("node-MainThread", &["node", "server.js", "serve"][..]),
+            // npm の入り口。実行ファイルの `t3` を子として起動するので、サーバーではない。
+            ("node-MainThread", &["node", "/usr/bin/t3", "serve"]),
+            ("node-MainThread", &["/opt/t3/node", "serve"]),
+            ("node-MainThread", &["/usr/bin/t3-helper", "serve"]),
+            ("node-MainThread", &[t3, "__service-launcher"]),
+            ("node-MainThread", &[t3]),
+            ("node-MainThread", &[]),
+            ("bash", &[t3, "serve"]),
+        ] {
+            assert!(!is_t3(&process(name, args)), "{name} {args:?}");
+        }
+    }
 
     fn database(home: &Path) -> Connection {
         let dir = home.join("userdata");

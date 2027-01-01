@@ -650,6 +650,42 @@ mod tests {
         assert_eq!(table.get(std::process::id()).unwrap().cwd, None);
     }
 
+    /// Node.js の `t3` と同じく、プロセスの名前だけを変えて、DB を開いたままにする。
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_database_of_a_renamed_t3_server_is_found() {
+        use std::io::BufRead as _;
+        use std::os::unix::process::CommandExt as _;
+
+        let dir = tempfile::tempdir().unwrap();
+        let home = dir.path().canonicalize().unwrap();
+        let database = home.join("userdata/statev2.sqlite");
+        std::fs::create_dir_all(database.parent().unwrap()).unwrap();
+        std::fs::write(&database, "").unwrap();
+        let script = r#"printf node-MainThread >/proc/$$/comm; exec 3<"$1"; echo; read -r line"#;
+        let found = |program: &str| {
+            let mut server = std::process::Command::new("/bin/sh")
+                .arg0(program)
+                .args(["-c", script, "serve"])
+                .arg(&database)
+                .stdin(std::process::Stdio::piped())
+                .stdout(std::process::Stdio::piped())
+                .spawn()
+                .unwrap();
+            // 名前を変えて、DB を開き終わるまで待つ。
+            let mut ready = std::io::BufReader::new(server.stdout.take().unwrap());
+            ready.read_line(&mut String::new()).unwrap();
+            let table = SystemProcesses::default().list().unwrap();
+            drop(server.stdin.take());
+            server.wait().unwrap();
+            let process = table.get(server.id()).unwrap();
+            assert_eq!(process.name, "node-MainThread");
+            process.conversations.clone()
+        };
+        assert_eq!(found("/srv/bin/t3"), [database.display().to_string()]);
+        assert_eq!(found("/srv/bin/node"), Vec::<String>::new());
+    }
+
     #[test]
     fn the_running_test_is_listed_with_its_details() {
         let mut source = SystemProcesses::default();

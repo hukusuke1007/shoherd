@@ -873,6 +873,21 @@ mod tests {
     }
 
     #[test]
+    fn an_opencode_server_under_a_renamed_t3_server_is_of_t3() {
+        let t3 = ProcessInfo {
+            name: "node-MainThread".into(),
+            ..process(10, 1, 10, 0, "/opt/t3 serve")
+        };
+        let processes = [t3, server(17, 10, 50_000)];
+        let of = |origin| {
+            let attached = opencode(&processes, &log(None), origin);
+            (attached.view.state, attached.view.pid)
+        };
+        assert_eq!(of(Origin::T3Code), (ProcessState::Shared, Some(17)));
+        assert_eq!(of(Origin::OpenCodeCli), (ProcessState::Unknown, None));
+    }
+
+    #[test]
     fn an_opencode_server_is_shared_and_its_end_is_noticed() {
         let cli = |processes: &[ProcessInfo]| {
             let attached = opencode(processes, &log(None), Origin::OpenCodeCli);

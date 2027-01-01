@@ -399,6 +399,13 @@ fn codex_threads_use_the_index_and_hide_subagents() {
 /// 画面のない PC では、T3 Code を `t3` コマンドで動かす。保存先も変えられる。
 #[test]
 fn a_thread_of_the_t3_command_has_its_name_and_its_server() {
+    // Linux では、Node.js のスレッドの名前が、プロセスの名前になることがある。
+    for name in ["t3", "node-MainThread", "MainThread"] {
+        a_thread_is_found_with_a_t3_server_named(name);
+    }
+}
+
+fn a_thread_is_found_with_a_t3_server_named(name: &str) {
     let mut world = World::new();
     let repo = world.repo("api");
     let log = (world.dir.path()).join("codex/sessions/2026/12/24/rollout-main.jsonl");
@@ -422,11 +429,11 @@ fn a_thread_of_the_t3_command_has_its_name_and_its_server() {
     )
     .unwrap();
     let t3 = "/home/me/.t3/runtime/versions/1/t3";
-    let mut server = process(20, 1, "t3", &[t3, "serve"]);
+    let mut server = process(20, 1, name, &[t3, "serve"]);
     server.conversations = vec![database.display().to_string()];
     *world.processes.0.lock().unwrap() = vec![
         server,
-        process(21, 20, "t3", &[t3, "__process-launcher"]),
+        process(21, 20, name, &[t3, "__process-launcher"]),
         process(22, 21, "codex", &["codex", "app-server"]),
     ];
 
