@@ -7,6 +7,7 @@ const NAMES = {
   "t3-code": "T3 Code",
   cmux: "cmux",
   orca: "Orca",
+  herdr: "Herdr",
 };
 export type ToolId = keyof typeof NAMES;
 export const TOOLS = Object.keys(NAMES) as ToolId[];

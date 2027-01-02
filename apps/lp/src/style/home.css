@@ -72,7 +72,7 @@ h2 {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 16px 28px;
+    gap: 16px 20px;
     color: var(--soft);
   }
   li {
@@ -394,7 +394,7 @@ h2 {
     font-size: 18px;
   }
   .tools ul {
-    column-gap: 18px;
+    column-gap: 14px;
     font-size: 13px;
   }
   .tools li {
@@ -439,6 +439,7 @@ h2 {
 
     ul {
       justify-content: flex-start;
+      column-gap: 28px;
     }
   }
 
